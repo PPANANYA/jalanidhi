@@ -1,0 +1,138 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title>SubAdmin Details</title>#}
+{#</head>#}
+{#<body>#}
+{##}
+{##}
+{#{% extends 'subadmin/index.html' %}#}
+{#{% block body %}#}
+{##}
+{#<h2>SubAdmin Details</h2>#}
+{##}
+{#<p><strong>Name:</strong> {{ data.Name }}</p>#}
+{#<p><strong>Email:</strong> {{ data.Email }}</p>#}
+{#<p><strong>Phone:</strong> {{ data.Phone }}</p>#}
+{#<p><strong>Place:</strong> {{ data.Place }}</p>#}
+{#<p><strong>Post:</strong> {{ data.Post }}</p>#}
+{#<p><strong>District:</strong> {{ data.District }}</p>#}
+{#<p><strong>Pin:</strong> {{ data.Pin }}</p>#}
+{##}
+{#<p><strong>Area:</strong> {{ data.AREA.AreaName }}</p>#}
+{##}
+{#<p>#}
+{#    <strong>Photo:</strong><br>#}
+{#    {% if data.Photo %}#}
+{#        <img src="{{ data.Photo }}" height="100" width="100">#}
+{#    {% else %}#}
+{#        No Image#}
+{#    {% endif %}#}
+{#</p>#}
+{#{% endblock %}#}
+{##}
+{#</body>#}
+{#</html>#}
+
+
+{% extends 'subadmin/index.html' %}
+{% block body %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10 col-xl-8">
+
+            <div class="card shadow border-0" style="border-radius: 12px; overflow: hidden;">
+
+                <!-- Header - KWA Style -->
+                <div class="card-header text-white py-4 text-center"
+                     style="background: linear-gradient(135deg, #003087, #0056d2);">
+                    <h2 class="mb-1 fw-bold">SUB ADMIN PROFILE</h2>
+                    <p class="mb-0 opacity-90">Kerala Water Authority</p>
+                </div>
+
+                <div class="card-body p-5">
+                    <div class="row align-items-center">
+
+                        <!-- Profile Photo - Corrected Size -->
+                        <div class="col-md-4 text-center mb-4 mb-md-0">
+                            <div class="mx-auto" style="max-width: 180px;">
+                                {% if data.Photo %}
+                                    <img src="{{ data.Photo }}"
+                                         class="img-fluid rounded-circle border border-4 border-white shadow"
+                                         style="width: 180px; height: 180px; object-fit: cover;"
+                                         alt="Profile Photo">
+                                {% else %}
+                                    <div class="rounded-circle bg-light d-flex align-items-center justify-content-center border border-4 border-white shadow mx-auto"
+                                         style="width: 180px; height: 180px;">
+                                        <i class="fas fa-user text-secondary" style="font-size: 80px;"></i>
+                                    </div>
+                                {% endif %}
+                            </div>
+                            <h4 class="mt-4 mb-1 fw-bold text-dark">{{ data.Name }}</h4>
+                            <span class="badge bg-primary px-3 py-2">Sub Administrator</span>
+                        </div>
+
+                        <!-- Details Section -->
+                        <div class="col-md-8">
+                            <div class="row g-4">
+
+                                <div class="col-sm-6">
+                                    <label class="text-muted small fw-medium">EMAIL ADDRESS</label>
+                                    <p class="mb-0 fw-semibold">{{ data.Email }}</p>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label class="text-muted small fw-medium">PHONE NUMBER</label>
+                                    <p class="mb-0 fw-semibold">{{ data.Phone }}</p>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label class="text-muted small fw-medium">PLACE</label>
+                                    <p class="mb-0 fw-semibold">{{ data.Place }}</p>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label class="text-muted small fw-medium">DISTRICT</label>
+                                    <p class="mb-0 fw-semibold">{{ data.District }}</p>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label class="text-muted small fw-medium">POST OFFICE</label>
+                                    <p class="mb-0 fw-semibold">{{ data.Post }}</p>
+                                </div>
+
+                                <div class="col-sm-6">
+                                    <label class="text-muted small fw-medium">PIN CODE</label>
+                                    <p class="mb-0 fw-semibold">{{ data.Pin }}</p>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="text-muted small fw-medium">WORKING AREA</label>
+                                    <p class="mb-0 fw-semibold fs-5">{{ data.AREA.AreaName }}</p>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+{#                <div class="card-footer bg-light py-4 px-5 border-0">#}
+{#                    <div class="d-flex flex-wrap gap-3 justify-content-end">#}
+{#                        <a href="{% url 'subadmin_edit_profile' %}" class="btn btn-primary px-4">#}
+{#                            <i class="fas fa-edit me-2"></i> Edit Profile#}
+{#                        </a>#}
+{#                        <a href="{% url 'subadmin_dashboard' %}" class="btn btn-outline-secondary px-4">#}
+{#                            <i class="fas fa-arrow-left me-2"></i> Back to Dashboard#}
+{#                        </a>#}
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

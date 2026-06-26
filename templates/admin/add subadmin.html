@@ -1,0 +1,261 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{##}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title>Add SubAdmin</title>#}
+{##}
+{#    <!-- Bootstrap 5 -->#}
+{#    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#</head>#}
+{##}
+{#<body>#}
+{#{% extends 'admin/index.html' %}#}
+{#{% block body %}#}
+{#<div class="container mt-5">#}
+{#    <div class="row justify-content-center">#}
+{#        <div class="col-md-8">#}
+{##}
+{#            <h2 class="text-center mb-4">Add SubAdmin</h2>#}
+{##}
+{#            {% for message in messages %}#}
+{#                <div class="alert alert-info">{{ message }}</div>#}
+{#            {% endfor %}#}
+{##}
+{#            <form method="post" action="/myapp/Add_Subadmin_post/" enctype="multipart/form-data">#}
+{#                {% csrf_token %}#}
+{##}
+{#                <!-- Name -->#}
+{#                <div class="mb-3">#}
+{#                    <label class="form-label">Name:</label>#}
+{#                    <input type="text" name="Name" class="form-control" required>#}
+{#                </div>#}
+{##}
+{#                <!-- Email -->#}
+{#                <div class="mb-3">#}
+{#                    <label class="form-label">Email:</label>#}
+{#                    <input type="email" name="email" class="form-control" required>#}
+{#                </div>#}
+{##}
+{#                <!-- Phone -->#}
+{#                <div class="mb-3">#}
+{#                    <label class="form-label">Phone:</label>#}
+{#                    <input type="tel" name="phone" class="form-control" pattern="[0-9]{10}" required>#}
+{#                </div>#}
+{##}
+{#                <!-- Photo -->#}
+{#                <div class="mb-3">#}
+{#                    <label class="form-label">Photo:</label>#}
+{#                    <input type="file" name="photo" class="form-control" required>#}
+{#                </div>#}
+{##}
+{#                <!-- PIN -->#}
+{#                <div class="mb-3">#}
+{#                    <label class="form-label">PIN Code:</label>#}
+{#                    <input type="text" name="pin" class="form-control" required>#}
+{#                </div>#}
+{##}
+{#                <!-- Place -->#}
+{#                <div class="mb-3">#}
+{#                    <label class="form-label">Place:</label>#}
+{#                    <input type="text" name="place" class="form-control">#}
+{#                </div>#}
+{##}
+{#                <!-- Post -->#}
+{#                <div class="mb-3">#}
+{#                    <label class="form-label">Post:</label>#}
+{#                    <input type="text" name="post" class="form-control">#}
+{#                </div>#}
+{##}
+{#                <!-- District -->#}
+{#                <div class="mb-3">#}
+{#                    <label class="form-label">District:</label>#}
+{#                    <input type="text" name="district" class="form-control">#}
+{#                </div>#}
+{##}
+{#                <!-- Area -->#}
+{#                <div class="mb-3">#}
+{#                    <label class="form-label">Area:</label>#}
+{#                    <select name="area" class="form-control" required>#}
+{#                        {% for i in data %}#}
+{#                            <option value="{{ i.id }}">{{ i.AreaName }}</option>#}
+{#                        {% endfor %}#}
+{#                    </select>#}
+{#                </div>#}
+{##}
+{#                <!-- Buttons -->#}
+{#                <div class="text-center">#}
+{#                    <button type="submit" class="btn btn-primary">Submit</button>#}
+{#                    <button type="reset" class="btn btn-secondary">Reset</button>#}
+{#                </div>#}
+{##}
+{#            </form>#}
+{#        </div>#}
+{#    </div>#}
+{#</div>#}
+{#{% endblock %}#}
+{#</body>#}
+{#</html>#}
+
+{% extends 'admin/index.html' %}
+{% block body %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <h2 class="text-center mb-4">Add SubAdmin</h2>
+
+            {% for message in messages %}
+                <div class="alert alert-info">{{ message }}</div>
+            {% endfor %}
+
+            <form method="post"
+                  action="/myapp/Add_Subadmin_post/"
+                  enctype="multipart/form-data"
+                  novalidate
+                  class="needs-validation">
+
+                {% csrf_token %}
+
+                <!-- Name -->
+                <div class="mb-3">
+                    <label class="form-label">Name:</label>
+                    <input type="text" name="Name" class="form-control"
+                           placeholder="Enter name"
+                           pattern="[A-Za-z\s]+"
+                           title="Only letters allowed"
+                           required>
+                    <div class="invalid-feedback">
+                        Enter valid name (letters only).
+                    </div>
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label class="form-label">Email:</label>
+                    <input type="email" name="email" class="form-control"
+                           placeholder="Enter email"
+                           required>
+                    <div class="invalid-feedback">
+                        Enter valid email.
+                    </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="mb-3">
+                    <label class="form-label">Phone:</label>
+                    <input type="tel" name="phone" class="form-control"
+                           placeholder="10-digit phone"
+                           pattern="[0-9]{10}"
+                           title="Enter 10 digit number"
+                           required>
+                    <div class="invalid-feedback">
+                        Enter valid 10-digit phone number.
+                    </div>
+                </div>
+
+                <!-- Photo -->
+                <div class="mb-3">
+                    <label class="form-label">Photo:</label>
+                    <input type="file" name="photo" class="form-control"
+                           accept=".jpg,.jpeg,.png"
+                           required>
+                    <div class="invalid-feedback">
+                        Upload image (JPG/PNG).
+                    </div>
+                </div>
+
+                <!-- PIN -->
+                <div class="mb-3">
+                    <label class="form-label">PIN Code:</label>
+                    <input type="text" name="pin" class="form-control"
+                           placeholder="6-digit PIN"
+                           pattern="[0-9]{6}"
+                           title="Enter 6 digit PIN"
+                           required>
+                    <div class="invalid-feedback">
+                        Enter valid 6-digit PIN.
+                    </div>
+                </div>
+
+                <!-- Place -->
+                <div class="mb-3">
+                    <label class="form-label">Place:</label>
+                    <input type="text" name="place" class="form-control"
+                           placeholder="Enter place"
+                           pattern="[A-Za-z\s]+"
+                           required>
+                    <div class="invalid-feedback">
+                        Enter valid place.
+                    </div>
+                </div>
+
+                <!-- Post -->
+                <div class="mb-3">
+                    <label class="form-label">Post:</label>
+                    <input type="text" name="post" class="form-control"
+                           placeholder="Enter post"
+                           pattern="[A-Za-z\s]+"
+                           required>
+                    <div class="invalid-feedback">
+                        Enter valid post.
+                    </div>
+                </div>
+
+                <!-- District -->
+                <div class="mb-3">
+                    <label class="form-label">District:</label>
+                    <input type="text" name="district" class="form-control"
+                           placeholder="Enter district"
+                           pattern="[A-Za-z\s]+"
+                           required>
+                    <div class="invalid-feedback">
+                        Enter valid district.
+                    </div>
+                </div>
+
+                <!-- Area -->
+                <div class="mb-3">
+                    <label class="form-label">Area:</label>
+                    <select name="area" class="form-control" required>
+                        <option value="">-- Select Area --</option>
+                        {% for i in data %}
+                            <option value="{{ i.id }}">{{ i.AreaName }}</option>
+                        {% endfor %}
+                    </select>
+                    <div class="invalid-feedback">
+                        Please select an area.
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary">Submit</button>
+                    <button type="reset" class="btn btn-secondary">Reset</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap Validation Script -->
+<script>
+(() => {
+    'use strict';
+    const forms = document.querySelectorAll('.needs-validation');
+
+    Array.from(forms).forEach(form => {
+        form.addEventListener('submit', event => {
+            if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            form.classList.add('was-validated');
+        }, false);
+    });
+})();
+</script>
+
+{% endblock %}

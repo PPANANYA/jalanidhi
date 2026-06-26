@@ -1,0 +1,125 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#  <meta charset="UTF-8">#}
+{#  <title>Patient Data Table</title>#}
+{#  <!-- Bootstrap CSS -->#}
+{#  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">#}
+{#  <!-- DataTables CSS -->#}
+{#  <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">#}
+{#</head>#}
+{##}
+{#<body>#}
+
+{% extends 'subadmin/index.html' %}
+{% block body %}
+<div class="container mt-5">
+
+    <h1 class="text-center"><b><i>VIEW Consumer</i></b></h1>
+
+    {% for message in messages %}
+        <div class="alert alert-info">{{ message }}</div>
+    {% endfor %}
+
+    <!-- DataTables CSS -->
+    <link rel="stylesheet"
+          href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+
+ <table id="staffTable" class="display table table-bordered">
+    <thead>
+    <tr>
+         <th>SI NO</th>
+            <th>NAME</th>
+            <!-- onnection Request Fields -->
+            <th>AREA</th>
+            <th>APPLIED DATE</th>
+            <th>ConnectionType</th>
+            <th>IDProof</th>
+            <th>AddressProof</th>
+         <th>Status</th>
+         <th>Status</th>
+    </tr>
+    </thead>
+
+    <tbody>
+   {% for i in data %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+
+            <!-- Consumer Details -->
+<td>
+    <a href="/myapp/view_consumer_details/{{ i.CONSUMER.id }}#a">
+        {{ i.CONSUMER.Name }}
+    </a>
+</td>
+            <!-- ConnectionRequest Details -->
+            <td>{{ i.AREA.AreaName }}</td>
+            <td>{{ i.AppliedDate }}</td>
+            <td>{{ i.ConnectionType }}</td>
+            <td>
+        {% if i.IDProof %}
+            <a href="{{ i.IDProof }}" target="_blank">View</a>
+        {% else %}
+            No File
+        {% endif %}
+    </td>
+
+    <!-- Address Proof -->
+    <td>
+        {% if i.AddressProof %}
+            <a href="{{ i.AddressProof }}" target="_blank">View</a>
+        {% else %}
+            No File
+        {% endif %}
+    </td>
+
+            <td>{{ i.Status }}</td>
+ <td>
+
+
+              {% if i.Status == 'Approved' %}
+{#              <a href="/myapp/approve_ConnectionReq/{{ i.id }}" class="btn btn-primary" >Approve</a>#}
+              <a href="/myapp/rejected_ConnectionReq/{{ i.id }}" class="btn btn-primary" >Reject</a>
+              {% else %}
+              {{ i.status }}
+              {% endif %}
+
+          </td>
+         <td>
+
+              {% if i.Status == 'Approved' %}
+              <a href="/myapp/view_Bill/{{ i.id }}" class="btn btn-primary" >view Bill</a>
+              <a href="/myapp/Addbill_get/{{ i.id }}" class="btn btn-primary" >Add bill</a>
+              {% else %}
+              {{ i.status }}
+              {% endif %}
+
+          </td>
+
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}
+
+
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      $('#registrationTable').DataTable();
+    });
+  </script>
+
+{#</body>#}
+{#</html>#}
+
+
+
+
+
+

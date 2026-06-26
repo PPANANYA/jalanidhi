@@ -1,0 +1,54 @@
+{% extends 'subadmin/index.html' %}
+{% block body %}
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">Consumer Details</h2>
+
+    <div class="card p-4 shadow">
+
+        <div class="text-center mb-3">
+            {% if consumer.Photo %}
+                <img src="{{ consumer.Photo }}" width="120" height="120"
+                     style="border-radius:50%; object-fit:cover;">
+            {% else %}
+                <p>No Image</p>
+            {% endif %}
+        </div>
+
+        <table class="table table-bordered">
+            <tr>
+                <th>Name</th>
+                <td>{{ consumer.Name }}</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>{{ consumer.Email }}</td>
+            </tr>
+            <tr>
+                <th>Phone</th>
+                <td>{{ consumer.Phone }}</td>
+            </tr>
+            <tr>
+                <th>Place</th>
+                <td>{{ consumer.Place }}</td>
+            </tr>
+            <tr>
+                <th>Post</th>
+                <td>{{ consumer.Post }}</td>
+            </tr>
+            <tr>
+                <th>Pin</th>
+                <td>{{ consumer.Pin }}</td>
+            </tr>
+        </table>
+
+        <div class="text-center">
+            <a href="javascript:history.back()" class="btn btn-secondary">Back</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

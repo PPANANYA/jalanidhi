@@ -1,0 +1,126 @@
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <meta name="viewport" content="width=device-width, initial-scale=1.0">#}
+{#    <title>Reply</title>#}
+{#    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">#}
+{##}
+{#</head>#}
+{#{% extends 'admin/admin_home.html' %}#}
+{#{% block body %}#}
+{#<body>#}
+{#    <div class="container">#}
+{#        <div class="row justify-content-center">#}
+{#            <div class="col-md-6">#}
+{#                <h2 class="text-center">Reply</h2>#}
+{#                <form action="/myapp/sendreplay_post/" method="post">#}
+{#                    {% csrf_token %}#}
+{#                    <div class="form-group">#}
+{#                        <label for="username">Reply</label>#}
+{#                        <input type="hidden" value="{{ data.id }}" name="id">#}
+{##}
+{#                        <textarea class="form-control" name="replay" placeholder="Enter your reply" required></textarea>#}
+{#                    </div>#}
+{##}
+{#                    <button type="submit" class="btn btn-primary btn-block">Send</button>#}
+{#                </form>#}
+{##}
+{#            </div>#}
+{#        </div>#}
+{#    </div>#}
+{#    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>#}
+{#    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.2/dist/umd/popper.min.js"></script>#}
+{#    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>#}
+{#</body>#}
+{#{% endblock %}#}
+{#</html>#}
+
+{% extends 'admin/index.html' %}
+{% block body %}
+
+<style>
+
+.reply-card{
+    border:none;
+    border-radius:12px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.1);
+}
+
+.reply-header{
+    background: linear-gradient(135deg,#0d6efd,#3a8bff);
+    color:white;
+    padding:15px;
+    border-radius:12px 12px 0 0;
+    font-size:20px;
+    font-weight:bold;
+    text-align:center;
+}
+
+.reply-body{
+    padding:30px;
+}
+
+textarea{
+    min-height:120px;
+    resize:none;
+}
+
+.btn-send{
+    background:#0d6efd;
+    border:none;
+    padding:10px;
+    font-weight:500;
+    border-radius:6px;
+    transition:0.3s;
+}
+
+.btn-send:hover{
+    background:#084298;
+}
+
+</style>
+
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-6">
+
+            <div class="card reply-card">
+
+                <div class="reply-header">
+                    Send Reply
+                </div>
+
+                <div class="reply-body">
+
+                    <form action="/myapp/sendreplay_post/" method="post">
+                        {% csrf_token %}
+
+                        <input type="hidden" value="{{ data.id }}" name="id">
+
+                        <div class="form-group mb-3">
+                            <label><b>Reply Message</b></label>
+                            <textarea class="form-control" name="replay"
+                                placeholder="Enter your reply here..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-send btn-block w-100">
+                            Send Reply
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
